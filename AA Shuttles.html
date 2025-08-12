@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AA Shuttles</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+</head>
+<body>
+
+  <!-- First Page -->
+  <section class="hero">
+    <h1>Welcome to AA Shuttles</h1>
+    <p>Your trusted partner for safe, reliable, and comfortable travel.</p>
+    <button class="scroll-down" onclick="scrollToSecond()">Explore More</button>
+  </section>
+
+  <!-- Second Page -->
+  <header>
+  <h1>AA Shuttles</h1>
+  <div class="menu-btn" id="menu-btn">
+    <div></div>
+    <div></div>
+    <div></div>
+  </div>
+</header>
+
+<nav id="side-menu">
+  <a href="#">Services</a>
+  <a href="#">About</a>
+  <a href="#">Contact</a>
+
+  <h2>Location</h2>
+  <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3153.0194466839275!2d-122.41941568468108!3d37.77492927975968!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8085809c5f0b4b0b%3A0x4a501367f076adff!2sSan%20Francisco%2C%20CA!5e0!3m2!1sen!2sus!4v1672534085648" allowfullscreen></iframe>
+
+  <h2>Opening Hours</h2>
+  <p>Mon - Fri: 9:00 AM - 6:00 PM<br>Sat: 10:00 AM - 4:00 PM<br>Sun: Closed</p>
+
+  <h2>Contact Us</h2>
+  <a href="mailto:info@example.com">Send us a mail</a>
+  <a href="tel:+1234567890">Phone: +27 11 666 1111</a>
+</nav>
+  <section class="second" id="second-section">
+
+    <!-- Services -->
+    <div class="features">
+      <div class="feature-box">
+        <h3>Our Services</h3>
+        <ul>
+          <li>Airport Transfers</li>
+          <li>Corporate Travel</li>
+          <li>Event Transportation</li>
+          <li>City Tours</li>
+        </ul>
+      </div>
+      <div class="feature-box">
+        <h3>Our Staff</h3>
+        <p>Professional, friendly, and well-trained drivers and support staff dedicated to ensuring your journey is safe and enjoyable.</p>
+      </div>
+      <div class="feature-box">
+        <h3>Our Transportation</h3>
+        <p>Modern, well-maintained fleet of vehicles equipped with air conditioning, GPS tracking, and comfortable seating.</p>
+      </div>
+    </div>
+
+     <!-- About -->
+    <div class="about">
+      <h2>About AA Shuttles</h2>
+      <p>AA Shuttles has been providing premium shuttle services for over 10 years. We specialize in punctual, comfortable, and affordable transportation for individuals, groups, and corporate clients.</p>
+      <button class="button" onclick="openBookingForm()">Get A Quote</button>
+    </div>
+
+    <!-- Contact -->
+    <div class="contact">
+      <h2>Contact Us</h2>
+      <p>Email: info@aashuttles.com</p>
+      <p>Phone: +27 11 666 1111</p>
+      <div class="social-icons">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- Booking Form Popup -->
+  <div class="booking-form-overlay" id="bookingForm">
+    <div class="booking-form">
+      <span class="close-btn" onclick="closeBookingForm()">&times;</span>
+      <h2>Book Your Shuttle</h2>
+      <form onsubmit="return showPopup()">
+        <label>Name:</label>
+        <input type="text" required>
+        <label>Email:</label>
+        <input type="email" required>
+        <label>Pickup Location:</label>
+        <input type="text" required>
+        <label>Drop-off Location:</label>
+        <input type="text" required>
+        <label>Date:</label>
+        <input type="date" required>
+        <label>Time:</label>
+        <input type="time" required>
+        <label for="details">Enter A Message:</label>
+        <textarea id="details" name="details" rows="4" required>Type Here</textarea>
+        <button type="submit" class="button">Get A Quote</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirmation Popup -->
+<div class="confirmation-overlay" id="confirmationPopup">
+  <div class="confirmation-box">
+    <h2>Quote sent!</h2>
+    <p>Thank you for choosing AA Shuttles. We will be in touch shortly to confirm your trip.</p>
+    <button onclick="closeConfirmation()">OK</button>
+  </div>
+</div>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 AA Shuttles - All Rights Reserved.</p>
+  </footer>
+
+ <script>
+  // Smooth scroll to second section
+  function scrollToSecond() {
+    document.getElementById('second-section').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // Booking form controls
+  function openBookingForm() {
+    document.getElementById('bookingForm').style.display = 'flex';
+  }
+
+  function closeBookingForm() {
+    document.getElementById('bookingForm').style.display = 'none';
+  }
+
+  // Confirmation popup controls
+  function closeConfirmation() {
+    document.getElementById("confirmationPopup").style.display = "none";
+  }
+
+  // Show confirmation popup
+  function showPopup() {
+    document.getElementById("bookingForm").style.display = "none";
+    document.getElementById("confirmationPopup").style.display = "flex";
+    return false; // Prevent actual form submission
+  }
+
+  // Mobile menu toggle
+  const menuBtn = document.getElementById('menu-btn');
+  const sideMenu = document.getElementById('side-menu');
+
+  menuBtn.addEventListener('click', () => {
+    sideMenu.classList.toggle('open');
+    menuBtn.classList.toggle('active');
+  });
+</script>
+
+
+
+
+ 
+</body>
+</html>
